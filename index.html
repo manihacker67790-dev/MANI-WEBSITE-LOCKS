@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070912">
+<title>MANI Website Saver</title>
+<style>
+:root{--bg:#070912;--panel:#101525;--panel2:#0b1020;--line:#252d45;--text:#eef3ff;--muted:#8e9bb8;--cyan:#00e5ff;--purple:#a855f7;--pink:#ff3d9a;--green:#39f5a6;--danger:#ff5577}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142047 0,transparent 40%),radial-gradient(ellipse at 90% 20%,#24113c 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(430px,100%);background:linear-gradient(145deg,#141b2fdd,#090d19ee);border:1px solid #36415f;border-radius:24px;padding:30px;box-shadow:0 0 55px #00d9ff12,0 22px 70px #0008}
+.logo{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;font-weight:900;font-size:23px;color:#061018;background:linear-gradient(135deg,var(--cyan),#8a5cff);box-shadow:0 0 25px #00e5ff45;margin-bottom:18px}
+h1{margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:-.8px}.sub{color:var(--muted);margin:8px 0 24px;font-size:14px}
+.field{display:flex;flex-direction:column;gap:8px;margin:14px 0}.field label{font-size:12px;color:#aebbd6;letter-spacing:1px;text-transform:uppercase}.field input{width:100%;background:#080d19;border:1px solid #293450;color:var(--text);border-radius:12px;padding:14px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00e5ff18}
+.btn{padding:12px 16px;border-radius:12px;color:#061018;background:linear-gradient(100deg,var(--cyan),#8b7bff);font-weight:800;box-shadow:0 8px 25px #00e5ff18}.btn:hover{filter:brightness(1.08)}.btn.full{width:100%;margin-top:8px}.btn.secondary{background:#1a2237;color:#dbe7ff;border:1px solid #303c59;box-shadow:none}.btn.danger{background:#3a1826;color:#ff9cb1;border:1px solid #713149;box-shadow:none}.btn.small{padding:8px 11px;font-size:12px;border-radius:9px}
+.error{color:#ff7898;font-size:13px;min-height:18px;margin-top:10px}.hint{font-size:12px;color:#7685a5;line-height:1.5;margin-top:16px}
+.app{max-width:1120px;margin:auto;padding:22px 18px 45px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.brand .logo{width:48px;height:48px;border-radius:15px;font-size:17px;margin:0}.brand h1{font-size:clamp(20px,4vw,28px)}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:#101525cc;border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#11182acc,#0b1020ee);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 12px 35px #0002}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-head h2{font-size:17px;margin:0}.badge{font-size:11px;color:var(--cyan);border:1px solid #00e5ff40;background:#00e5ff0c;border-radius:999px;padding:5px 9px}
+.form-grid{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px;align-items:end}.form-grid .field{margin:0}.form-grid .btn{height:48px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:180px;background:#080d19;border:1px solid #293450;border-radius:12px;padding:12px 14px;color:var(--text);outline:none}.search:focus{border-color:var(--cyan)}.tabs{display:flex;gap:7px}.tab{background:#131a2b;color:#9eacc9;border:1px solid #293450;border-radius:10px;padding:10px 13px;font-size:13px}.tab.active{color:var(--cyan);border-color:#00e5ff70;background:#00e5ff10}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.site{min-width:0;border:1px solid #28324c;background:#0b1120;border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:10px}.site-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.site-name{font-weight:750;overflow-wrap:anywhere}.site-url{font-size:12px;color:#7e91b5;overflow-wrap:anywhere;text-decoration:none}.site-url:hover{color:var(--cyan)}.site-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.empty{text-align:center;padding:35px 10px;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:#dce6ff;margin-bottom:6px}.footer{text-align:center;color:#64718f;font-size:12px;padding:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#18223a;border:1px solid #394b70;color:#eaf3ff;border-radius:12px;padding:12px 17px;box-shadow:0 12px 40px #0008;z-index:20;font-size:13px;max-width:90vw}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}.form-grid .btn{width:100%}.list{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.topbar{align-items:flex-start}.top-actions .btn{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">M</div>
+    <h1>MANI Website Saver</h1>
+    <p class="sub">Your personal website collection — secure access.</p>
+    <form id="loginForm">
+      <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Enter username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
+      <button class="btn full" type="submit">UNLOCK WEBSITE SAVER ↗</button>
+      <div id="loginError" class="error"></div>
+    </form>
+    <p class="hint">This single-file demo stores your saved sites in this browser. The login is a basic local lock, not strong server security.</p>
+  </div>
+</section>
+<main id="appScreen" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><div class="logo">M</div><div><h1>MANI Website Saver</h1><p>Save • Organize • Recover</p></div></div>
+    <div class="top-actions"><button id="exportBtn" class="btn secondary small">Export backup</button><button id="logoutBtn" class="btn secondary small">Lock</button></div>
+  </header>
+  <section class="stats">
+    <div class="stat"><strong id="totalCount">0</strong><span>Saved websites</span></div>
+    <div class="stat"><strong id="trashCount">0</strong><span>Recently deleted</span></div>
+    <div class="stat"><strong>100+</strong><span>Collection capacity</span></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>＋ Add a website</h2><span class="badge">QUICK SAVE</span></div>
+    <form id="saveForm" class="form-grid">
+      <div class="field"><label for="siteName">Website name</label><input id="siteName" placeholder="e.g. YouTube" maxlength="120" required></div>
+      <div class="field"><label for="siteUrl">Website URL</label><input id="siteUrl" type="text" inputmode="url" placeholder="https://example.com" maxlength="2048" required></div>
+      <button class="btn" type="submit">Save website</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2 id="listTitle">Your websites</h2><span id="listBadge" class="badge">0 ITEMS</span></div>
+    <div class="toolbar">
+      <input id="searchInput" class="search" placeholder="Search by name or URL…">
+      <div class="tabs"><button class="tab active" data-view="saved">Saved</button><button class="tab" data-view="recent">Recently</button></div>
+    </div>
+    <div id="siteList" class="list"></div>
+  </section>
+  <div class="footer">Made by <strong>MANI</strong> · Your links stay in this browser</div>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+(() => {
+  "use strict";
+  const USER = "MANI", PASS = "MANI1234";
+  const KEY = "maniWebsiteSaver_v1";
+  let view = "saved", toastTimer;
+  const $ = id => document.getElementById(id);
+  let data = loadData();
+
+  function loadData(){
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || '{"saved":[],"recent":[]}');
+      return {saved:Array.isArray(parsed.saved)?parsed.saved:[], recent:Array.isArray(parsed.recent)?parsed.recent:[]};
+    } catch { return {saved:[],recent:[]}; }
+  }
+  function persist(){ localStorage.setItem(KEY, JSON.stringify(data)); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
+  function notify(msg){
+    $("toast").textContent = msg; $("toast").classList.remove("hidden");
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2400);
+  }
+  function normalizeUrl(raw){
+    let val=raw.trim();
+    if(!/^https?:\/\//i.test(val)) val="https://"+val;
+    const u=new URL(val);
+    if(!["http:","https:"].includes(u.protocol)) throw new Error("Only http and https links are allowed.");
+    return u.href;
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function render(){
+    $("totalCount").textContent=data.saved.length;
+    $("trashCount").textContent=data.recent.length;
+    $("listTitle").textContent=view==="saved"?"Your websites":"Recently deleted";
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    const list=view==="saved"?data.saved:data.recent;
+    const q=$("searchInput").value.trim().toLowerCase();
+    const filtered=list.filter(x=>(x.name+" "+x.url).toLowerCase().includes(q));
+    $("listBadge").textContent=filtered.length+" ITEMS";
+    if(!filtered.length){
+      $("siteList").innerHTML='<div class="empty"><b>'+(view==="saved"?"No websites saved yet":"Recently deleted is empty")+'</b>'+(q?"Try another search.":"Add a website above to start your collection.")+'</div>';
+      return;
+    }
+    $("siteList").innerHTML=filtered.map(x=>`
+      <article class="site">
+        <div class="site-top"><div class="site-name">${escapeHtml(x.name)}</div><span class="badge">${view==="saved"?"SAVED":"TRASH"}</span></div>
+        <a class="site-url" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.url)}</a>
+        <div class="site-actions">
+          ${view==="saved"?`<button class="btn small" data-action="open" data-id="${x.id}">Open ↗</button><button class="btn secondary small" data-action="edit" data-id="${x.id}">Edit</button><button class="btn danger small" data-action="delete" data-id="${x.id}">Delete</button>`:
+          `<button class="btn small" data-action="restore" data-id="${x.id}">Restore</button><button class="btn danger small" data-action="purge" data-id="${x.id}">Delete forever</button>`}
+        </div>
+      </article>`).join("");
+  }
+  $("loginForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    if($("username").value.trim()===USER && $("password").value===PASS){
+      $("loginError").textContent=""; $("loginScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden"); render();
+    }else{$("loginError").textContent="Incorrect username or password.";}
+  });
+  $("logoutBtn").addEventListener("click",()=>{
+    $("password").value=""; $("appScreen").classList.add("hidden"); $("loginScreen").classList.remove("hidden"); $("username").value="";
+  });
+  $("saveForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=$("siteName").value.trim();
+    if(!name){notify("Please enter a website name.");return;}
+    let url;
+    try{url=normalizeUrl($("siteUrl").value);}catch(err){notify(err.message||"Please enter a valid URL.");return;}
+    if(data.saved.some(x=>x.url===url)){notify("This website is already saved.");return;}
+    data.saved.unshift({id:uid(),name,url,created:Date.now()});
+    persist(); e.target.reset(); view="saved"; $("searchInput").value=""; render(); notify("Website saved successfully.");
+  });
+  $("siteList").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]"); if(!b)return;
+    const itemId=b.dataset.id, action=b.dataset.action;
+    if(action==="open"){const x=data.saved.find(x=>x.id===itemId);if(x)window.open(x.url,"_blank","noopener,noreferrer");return;}
+    if(action==="edit"){
+      const x=data.saved.find(x=>x.id===itemId);if(!x)return;
+      const name=prompt("Edit website name:",x.name);if(name===null)return;
+      const url=prompt("Edit website URL:",x.url);if(url===null)return;
+      try{x.name=name.trim()||x.name;x.url=normalizeUrl(url);persist();render();notify("Website updated.");}catch(err){notify(err.message||"Invalid URL.");}
+      return;
+    }
+    if(action==="delete"){
+      const i=data.saved.findIndex(x=>x.id===itemId);if(i<0)return;
+      const x=data.saved.splice(i,1)[0];data.recent.unshift({...x,deleted:Date.now()});
+      data.recent=data.recent.slice(0,500);persist();render();notify("Moved to Recently deleted.");
+    }
+    if(action==="restore"){
+      const i=data.recent.findIndex(x=>x.id===itemId);if(i<0)return;
+      const x=data.recent.splice(i,1)[0];delete x.deleted;
+      if(!data.saved.some(y=>y.url===x.url))data.saved.unshift(x);
+      persist();render();notify("Website restored.");
+    }
+    if(action==="purge"){
+      if(!confirm("Delete this website permanently?"))return;
+      data.recent=data.recent.filter(x=>x.id!==itemId);persist();render();notify("Permanently deleted.");
+    }
+  });
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render();}));
+  $("searchInput").addEventListener("input",render);
+  $("exportBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mani-website-saver-backup.json";a.click();URL.revokeObjectURL(url);notify("Backup exported.");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
